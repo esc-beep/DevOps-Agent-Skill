@@ -1,0 +1,4 @@
+interface:
+  display_name: "DevOps Agent"
+  short_description: "Investigate incidents and guide safe remediation"
+  default_prompt: "Use $devops-agent to investigate a Kubernetes or AWS operational incident and recommend the safest next step."

@@ -1,0 +1,49 @@
+{
+  "mcpServers": {
+    "devops-backend": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--project",
+        "${DEVOPS_BACKEND_PROJECT:-devops-backend-mcp}",
+        "fastmcp",
+        "run",
+        "${DEVOPS_BACKEND_PROJECT:-devops-backend-mcp}/devops_backend/server.py:create_server",
+        "--project",
+        "${DEVOPS_BACKEND_PROJECT:-devops-backend-mcp}"
+      ],
+      "env": {}
+    },
+    "cloudwatch": {
+      "command": "uvx",
+      "args": [
+        "awslabs.cloudwatch-mcp-server@latest"
+      ],
+      "env": {
+        "AWS_PROFILE": "${AWS_PROFILE:-default}",
+        "AWS_REGION": "${AWS_REGION:-ap-northeast-2}",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      }
+    },
+    "github": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "-e",
+        "GITHUB_READ_ONLY",
+        "-e",
+        "GITHUB_TOOLSETS",
+        "ghcr.io/github/github-mcp-server"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}",
+        "GITHUB_READ_ONLY": "1",
+        "GITHUB_TOOLSETS": "default,actions"
+      }
+    }
+  }
+}

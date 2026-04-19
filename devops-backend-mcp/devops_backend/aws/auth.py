@@ -1,0 +1,2 @@
+"""AWS authentication helpers placeholder."""
+

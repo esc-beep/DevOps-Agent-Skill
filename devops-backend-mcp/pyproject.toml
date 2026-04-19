@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "devops-backend-mcp"
+version = "0.1.0"
+description = "MCP backend for DevOps investigation and guided action workflows"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.7.0",
+  "PyYAML>=6.0.0",
+  "structlog>=24.0.0",
+  "fastmcp>=2.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["devops_backend*"]
+

@@ -1,0 +1,17 @@
+environment_aliases:
+  prod: prod
+  production: prod
+  live: prod
+services:
+  frontend:
+    aliases:
+      - frontend-app
+    environments:
+      prod:
+        kubernetes:
+          cluster: prod-eks
+          namespace: web
+          deployment: frontend
+        github:
+          repository: acme/frontend
+          workflow: deploy.yml

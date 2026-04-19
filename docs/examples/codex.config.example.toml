@@ -1,0 +1,56 @@
+# Save as .codex/config.toml in the repository root for project-scoped Codex
+# setup, or merge the relevant tables into ~/.codex/config.toml for user-scoped
+# setup.
+
+[mcp_servers.devops-backend]
+command = "uv"
+args = [
+  "run",
+  "--project",
+  "devops-backend-mcp",
+  "fastmcp",
+  "run",
+  "devops-backend-mcp/devops_backend/server.py:create_server",
+  "--project",
+  "devops-backend-mcp",
+]
+startup_timeout_sec = 20
+tool_timeout_sec = 60
+
+[mcp_servers.cloudwatch]
+command = "uvx"
+args = ["awslabs.cloudwatch-mcp-server@latest"]
+env_vars = ["AWS_PROFILE", "AWS_REGION"]
+startup_timeout_sec = 60
+tool_timeout_sec = 60
+
+[mcp_servers.cloudwatch.env]
+FASTMCP_LOG_LEVEL = "ERROR"
+
+[mcp_servers.github]
+command = "docker"
+args = [
+  "run",
+  "-i",
+  "--rm",
+  "-e",
+  "GITHUB_PERSONAL_ACCESS_TOKEN",
+  "-e",
+  "GITHUB_READ_ONLY",
+  "-e",
+  "GITHUB_TOOLSETS",
+  "ghcr.io/github/github-mcp-server",
+]
+env_vars = ["GITHUB_PERSONAL_ACCESS_TOKEN"]
+startup_timeout_sec = 20
+tool_timeout_sec = 60
+
+[mcp_servers.github.env]
+GITHUB_READ_ONLY = "1"
+GITHUB_TOOLSETS = "default,actions"
+
+# Optional Datadog fallback example. Prefer adding this only for users who have
+# MCP access and a read-only identity.
+#
+# [mcp_servers.datadog]
+# url = "https://mcp.datadoghq.com/api/unstable/mcp-server/mcp?toolsets=core"

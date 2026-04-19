@@ -1,0 +1,13 @@
+.DS_Store
+*.pyc
+
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+
+devops-backend-mcp/.venv/
+*.egg-info/
+
+.claude/settings.local.json
+.env
+.env.*
